@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { CATEGORIES, CategoryInfo } from "@/lib/categories";
 import type { Ponto } from "@/lib/db";
+import { InstallPwaButton } from "@/components/PwaManager";
 
 export default function HomePage() {
   const [pontos, setPontos] = useState<Ponto[]>([]);
@@ -304,13 +305,16 @@ export default function HomePage() {
               </div>
             </div>
 
-            <button
-              onClick={handleOpenCreate}
-              className="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-semibold text-sm shadow-lg shadow-red-950/60 transition cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Cadastrar</span>
-            </button>
+            <div className="flex items-center gap-2 md:hidden">
+              <InstallPwaButton />
+              <button
+                onClick={handleOpenCreate}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-semibold text-sm shadow-lg shadow-red-950/60 transition cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Cadastrar</span>
+              </button>
+            </div>
           </div>
 
           {/* Search Input & Desktop CTA */}
@@ -344,13 +348,16 @@ export default function HomePage() {
               <span className="hidden sm:inline">Categorias</span>
             </button>
 
-            <button
-              onClick={handleOpenCreate}
-              className="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-semibold text-sm shadow-lg shadow-red-950/60 transition shrink-0 cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Novo Ponto</span>
-            </button>
+            <div className="hidden md:flex items-center gap-2 shrink-0">
+              <InstallPwaButton />
+              <button
+                onClick={handleOpenCreate}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-semibold text-sm shadow-lg shadow-red-950/60 transition shrink-0 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Novo Ponto</span>
+              </button>
+            </div>
           </div>
         </div>
 
